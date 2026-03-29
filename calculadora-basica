@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Básica</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #1e1e2f;
+      font-family: Arial;
+    }
+
+    .calculadora {
+      background: #2d2d44;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .pantalla {
+      width: 100%;
+      height: 60px;
+      margin-bottom: 10px;
+      font-size: 24px;
+      text-align: right;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    .botones {
+      display: grid;
+      grid-template-columns: repeat(4, 70px);
+      gap: 10px;
+    }
+
+    button {
+      height: 60px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #4e4e70;
+      color: white;
+    }
+
+    button:hover {
+      background: #6c6ca0;
+    }
+
+    .igual {
+      grid-column: span 4;
+      background: #00c896;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculadora">
+  <input type="text" class="pantalla" id="pantalla" disabled>
+
+  <div class="botones">
+    <button onclick="agregar('7')">7</button>
+    <button onclick="agregar('8')">8</button>
+    <button onclick="agregar('9')">9</button>
+    <button onclick="agregar('/')">÷</button>
+
+    <button onclick="agregar('4')">4</button>
+    <button onclick="agregar('5')">5</button>
+    <button onclick="agregar('6')">6</button>
+    <button onclick="agregar('*')">×</button>
+
+    <button onclick="agregar('1')">1</button>
+    <button onclick="agregar('2')">2</button>
+    <button onclick="agregar('3')">3</button>
+    <button onclick="agregar('-')">−</button>
+
+    <button onclick="agregar('0')">0</button>
+    <button onclick="limpiar()">C</button>
+    <button onclick="calcular()">=</button>
+    <button onclick="agregar('+')">+</button>
+  </div>
+</div>
+
+<script>
+  const pantalla = document.getElementById("pantalla");
+
+  // Funciones flecha
+  const agregar = valor => pantalla.value += valor;
+
+  const limpiar = () => pantalla.value = "";
+
+  const calcular = () => {
+    try {
+      const resultado = eval(pantalla.value);
+
+      // Template string
+      pantalla.value = `${resultado}`;
+    } catch {
+      pantalla.value = "Error";
+    }
+  };
+</script>
+
+</body>
+</html>
